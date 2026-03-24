@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Cofre de Senhas</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f172a;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1e293b;
+padding:30px;
+border-radius:10px;
+width:350px;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:10px;
+margin-top:10px;
+border-radius:5px;
+border:none;
+}
+
+button{
+width:100%;
+padding:10px;
+margin-top:10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.gerar{
+background:#22c55e;
+color:white;
+}
+
+.salvar{
+background:#f59e0b;
+color:white;
+}
+
+.copiar{
+background:#3b82f6;
+color:white;
+}
+
+.excluir{
+background:#ef4444;
+color:white;
+margin-top:5px;
+}
+
+.item{
+background:#334155;
+padding:10px;
+margin-top:10px;
+border-radius:5px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>📁 Cofre de Senhas</h2>
+
+<input type="text" id="site" placeholder="Nome do site">
+
+<input type="text" id="usuario" placeholder="Usuário ou email">
+
+<input type="password" id="senha" placeholder="Senha">
+
+<button class="gerar" onclick="gerarSenha()">Gerar Senha</button>
+
+<button class="copiar" onclick="copiarSenha()">Copiar Senha</button>
+
+<button onclick="mostrarSenha()">Mostrar / Esconder Senha</button>
+
+<button class="salvar" onclick="salvar()">Salvar</button>
+
+<div id="lista"></div>
+
+</div>
+
+<script>
+
+function gerarSenha(){
+
+let caracteres="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%&*";
+
+let senha="";
+
+for(let i=0;i<12;i++){
+
+senha+=caracteres.charAt(Math.floor(Math.random()*caracteres.length));
+
+}
+
+document.getElementById("senha").value=senha;
+
+}
+
+function copiarSenha(){
+
+let senha=document.getElementById("senha").value;
+
+navigator.clipboard.writeText(senha);
+
+alert("Senha copiada!");
+
+}
+
+function mostrarSenha(){
+
+let campo=document.getElementById("senha");
+
+if(campo.type==="password"){
+
+campo.type="text";
+
+}else{
+
+campo.type="password";
+
+}
+
+}
+
+function salvar(){
+
+let site=document.getElementById("site").value;
+
+let usuario=document.getElementById("usuario").value;
+
+let senha=document.getElementById("senha").value;
+
+let dados=JSON.parse(localStorage.getItem("senhas"))||[];
+
+dados.push({site,usuario,senha});
+
+localStorage.setItem("senhas",JSON.stringify(dados));
+
+mostrar();
+
+}
+
+function mostrar(){
+
+let lista=document.getElementById("lista");
+
+lista.innerHTML="";
+
+let dados=JSON.parse(localStorage.getItem("senhas"))||[];
+
+dados.forEach((item,index)=>{
+
+let div=document.createElement("div");
+
+div.className="item";
+
+div.innerHTML=
+
+"<b>"+item.site+"</b><br>"+
+
+"Usuário: "+item.usuario+"<br>"+
+
+"Senha: "+item.senha+
+
+"<br><button class='excluir' onclick='excluir("+index+")'>Excluir</button>";
+
+lista.appendChild(div);
+
+});
+
+}
+
+function excluir(index){
+
+let dados=JSON.parse(localStorage.getItem("senhas"))||[];
+
+dados.splice(index,1);
+
+localStorage.setItem("senhas",JSON.stringify(dados));
+
+mostrar();
+
+}
+
+mostrar();
+
+</script>
+
+</body>
+</html>
